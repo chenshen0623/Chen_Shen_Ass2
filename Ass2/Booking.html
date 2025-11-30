@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+      <title>100SMILES Dental Care</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">  
+      <link rel="stylesheet" href="CSS/Booking.css">
+</head>
+
+<body>
+      <div id="container">
+       <header>
+       <a href="index.html"><img src="images/Inspection tool.jpeg" alt="the dental clinic logo"  width="290" height="220" >
+      </a>   
+      </header>
+<nav>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle">
+  <label for="nav-toggle" class="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </label>
+
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="About.html">About us </a></li>
+    <li><a href="Service.html">Service </a></li> 
+    <li><a href="Contact.html">Contact</a></li>
+    <li><a href="Articles.html">Articles</a></li>
+    <li><a href="Booking.html">Booking</a></li>
+  </ul>
+</nav>
+
+      </div>
+
+<main>
+
+    <h1>Book an Appointment</h1>
+    <p>
+        Please complete the form below to request an appointment at 100SMILES Dental Care.
+        We will contact you to confirm your booking and finalise the appointment time.
+        Fields marked with * are required.
+    </p>
+
+    <div id="successMessage" class="success" style="display: none;">
+        Your booking request has been submitted successfully!  
+        Our team will contact you soon to confirm your appointment.
+    </div>
+    
+    <form id="booking-form" action="#" method="post" novalidate>
+
+        <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" name="fullName" required>
+            <span class="error" id="fullNameError"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required>
+            <span class="error" id="emailError"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required>
+            <span class="error" id="phoneError"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="patientType">Patient Type *</label>
+            <select id="patientType" name="patientType" required>
+                <option value="">Please select</option>
+                <option value="new">New Patient</option>
+                <option value="existing">Existing Patient</option>
+                <option value="child">Child Patient</option>
+            </select>
+            <span class="error" id="patientTypeError"></span>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="date">Preferred Date *</label>
+                <input type="date" id="date" name="date" required>
+                <span class="error" id="dateError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="time">Preferred Time *</label>
+                <input type="time" id="time" name="time" required>
+                <span class="error" id="timeError"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="serviceType">Service Type *</label>
+            <select id="serviceType" name="serviceType" required>
+                <option value="">Please select a service</option>
+
+                <optgroup label="New Advanced Services">
+                    <option value="digital-xrays">Digital X-Rays</option>
+                    <option value="intraoral-camera">Intraoral Camera Diagnostics</option>
+                    <option value="laser-dentistry">Laser Dentistry Treatments</option>
+                    <option value="cad-cam">CAD/CAM Same-Day Restorations</option>
+                    <option value="3d-printed-appliances">3D Printed Dental Appliances</option>
+                    <option value="teledentistry">Teledentistry Consultations</option>
+                </optgroup>
+
+                <optgroup label="Annual Dental Check-Up Services">
+                    <option value="physical-exam">Physical Examination</option>
+                    <option value="cleanings">Cleanings</option>
+                    <option value="xrays">X-Rays</option>
+                    <option value="dental-checkup">Dental Check-Up</option>
+                    <option value="nutrition-guidance">Nutritional Guidance</option>
+                    <option value="blood-tests">Blood Tests or Laboratory Work (if necessary)</option>
+                </optgroup>
+
+                <optgroup label="Special Events">
+                    <option value="free-checkup">Free Dental Checkup (5th July Event)</option>
+                </optgroup>
+            </select>
+            <span class="error" id="serviceTypeError"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="dentist">Preferred Dentist / Staff Member (optional)</label>
+            <select id="dentist" name="dentist">
+                <option value="">No preference</option>
+                <option value="grey">Dr. Johanna Grey (DDS, Orthodontics)</option>
+                <option value="carter">Dr. Emily Carter (Pediatric Dentist)</option>
+                <option value="sloan">Dr. Benedict Sloan (DMD)</option>
+                <option value="attam">Richard Attam (BDS)</option>
+                <option value="april">April Kepner (Receptionist)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="contactPreference">Preferred Contact Method *</label>
+            <select id="contactPreference" name="contactPreference" required>
+                <option value="">Please select</option>
+                <option value="phone">Phone Call</option>
+                <option value="sms">SMS</option>
+                <option value="email">Email</option>
+            </select>
+            <span class="error" id="contactPreferenceError"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Additional Notes (optional)</label>
+            <textarea id="notes" name="notes" placeholder="Please share any symptoms, concerns, or special requirements."></textarea>
+        </div>
+
+        <div class="form-group checkbox-group">
+            <label>
+                <input type="checkbox" id="consent" name="consent" required>
+                I confirm that the information provided is accurate and I consent to 100SMILES Dental Care
+                contacting me to schedule and manage my appointment. *
+            </label>
+            <span class="error" id="consentError"></span>
+        </div>
+
+        <button type="submit">Submit Booking Request</button>
+
+    </form>
+</main>
+
+    <footer><br>
+       <p>&copy; Copyright  100SMILES Dental Care 2025. All rights reserved </p>
+       <p>admin@100smilesdentalcare.com.au</p>
+    </footer>
+
+    <script src="booking.js"></script>
+</body>
+</html>

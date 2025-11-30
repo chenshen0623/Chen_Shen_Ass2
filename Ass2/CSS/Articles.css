@@ -1,0 +1,235 @@
+#articles {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 20px 60px;
+    font-family: "Inter", Arial, sans-serif;
+    color: #222;
+}
+
+#recommended {
+    background-color: #e9f9f9;
+    padding: 30px 25px;
+    border-radius: 12px;
+    margin-bottom: 50px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+}
+
+#recommended h1 {
+    font-size: 28px;
+    color: #008b8b;
+    margin-bottom: 20px;
+}
+
+#recommended ul {
+    list-style-type: disc;
+    padding-left: 25px;
+}
+
+#recommended a {
+    color: #006d6d;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+#recommended a:hover {
+    text-decoration: underline;
+    color: #00a0a0;
+}
+
+#sample-article h2 {
+    color: #007a7a;
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+#sample-article h3 {
+    margin-top: 25px;
+    color: #008b8b;
+    font-size: 20px;
+}
+
+#sample-article p {
+    line-height: 1.8;
+    font-size: 17px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+body, header, nav, main, footer, h1, div, img, ul {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+body {
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+    background-color: #f5f7f8;
+    color: #222;
+}
+
+
+#container {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: rgba(215, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+header img {
+    display: block;
+    height: 100px;
+    width: auto;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    margin-right: 40px;
+}
+
+nav a {
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 20px;
+    color: #000;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* ========= 通用汉堡菜单基础样式（桌面端隐藏） ========= */
+
+.nav-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;              /* 桌面端不显示 */
+    cursor: pointer;
+    padding: 8px 10px;
+    margin-left: auto;
+}
+
+.hamburger span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background-color: #000;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* 勾选后，汉堡变成 X */
+
+.nav-toggle:checked + .hamburger span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.nav-toggle:checked + .hamburger span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle:checked + .hamburger span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+footer {
+    text-align: center;
+    background-color: #d7ffff;
+    padding: 15px 2px 20px;
+    font-size: 14px;
+}
+
+footer a {
+    color: #006666;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+#container {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 16px;
+    }
+
+    nav {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        position: relative;
+    }
+
+    /* 手机端显示汉堡按钮 */
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        z-index: 1001;
+    }
+
+    /* 默认隐藏菜单 */
+    nav ul {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        margin: 0;
+        padding: 10px 0 12px;
+        list-style: none;
+        background-color: rgba(215, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        display: none;                  /* 关键：默认不显示 */
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    nav li {
+        width: 100%;
+        text-align: center;
+    }
+
+    nav a {
+        display: block;
+        width: 100%;
+        padding: 10px 0;
+        font-size: 18px;
+    }
+
+    /* 当复选框被勾选时，显示菜单 */
+    .nav-toggle:checked + .hamburger + ul {
+        display: flex;
+    }
+
+  header img {
+    height: 80px;
+    width: auto;
+    margin-bottom: 10px;
+  }
+
+
+  nav a:hover {
+    background-color: #b2f0f0;
+  }
+
+  main {
+    padding-top: 10px;
+  }
+}
